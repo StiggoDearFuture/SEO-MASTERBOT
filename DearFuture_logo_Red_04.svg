@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" role="img" aria-labelledby="title">
+  <title id="title">DEAR FUTURE wordmark</title>
+  <style>
+    text {
+      font-family: "Inter", "Montserrat", "Arial Black", sans-serif;
+      font-weight: 800;
+      letter-spacing: 12;
+    }
+  </style>
+  <rect width="520" height="200" fill="transparent" />
+  <text x="0" y="88" font-size="92" fill="#582828">DEAR</text>
+  <text x="0" y="178" font-size="92" fill="#582828">FUTURE</text>
+</svg>

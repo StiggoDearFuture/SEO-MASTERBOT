@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SEO MASTERBOT</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="header-content">
+        <div class="brand-copy">
+          <img src="DearFuture_logo_Red_04.svg" alt="DEAR FUTURE logo" class="brand-logo" />
+          <div class="brand-text">
+            <h1>SEO MASTERBOT</h1>
+            <p class="tagline">Find det rette interne SEO-værktøj eller prompt.</p>
+          </div>
+        </div>
+        <div class="header-links">
+          <a
+            class="brand-deck-link"
+            href="https://docs.google.com/presentation/d/1XQ6POfy8YAcR6Pg_WW6JaFLnkrxf9-jtcj7b80KX2_A/edit?slide=id.g3871f3da317_1_166#slide=id.g3871f3da317_1_166"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Åbn DEAR FUTURE-branddeck
+          </a>
+          <a
+            class="brand-deck-link secondary"
+            href="https://docs.google.com/spreadsheets/d/11oJf3ESLBT8lLmbgvAhRyrInl9fuC9rwSODUdQA6UQg/edit?gid=0#gid=0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Åbn arket med aktive bots
+          </a>
+          <a class="brand-deck-link tertiary" href="admin.html">
+            Tilføj eller eksporter bots
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="search-panel" aria-label="Search tools">
+        <form id="searchForm">
+          <label for="query">Hvad har du brug for hjælp til?</label>
+          <div class="input-row">
+            <input
+              id="query"
+              name="query"
+              type="text"
+              placeholder="fx. Metadata til e-commerce PLP'er"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Søg</button>
+          </div>
+          <p class="help-text">
+            Tip: nævn om du skal bruge bulk-automation, enkelt-side support, målmarked eller sprog.
+          </p>
+          <p class="load-state hidden" id="catalogState" aria-live="polite"></p>
+        </form>
+        <div class="intent" id="intentDisplay" aria-live="polite"></div>
+      </section>
+
+      <section class="results-panel" aria-label="Search results">
+        <h2>Anbefalinger</h2>
+        <div id="recommendations" class="recommendations" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        Kataloget vedligeholdes af SEO-automationsteamet. Opdater <code>catalog.js</code> for at tilføje eller justere værktøjer.<br />
+        Udarbejdet af Kristian Stig Henriksen, AI & Client Strategy Professional, Dear Future.
+      </p>
+    </footer>
+
+    <script src="catalog.js"></script>
+    <script src="router.js"></script>
+  </body>
+</html>

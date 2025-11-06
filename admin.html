@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SEO MASTERBOT · Administrér katalog</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="header-content">
+        <div class="brand-copy">
+          <img src="DearFuture_logo_Red_04.svg" alt="DEAR FUTURE logo" class="brand-logo" />
+          <div class="brand-text">
+            <h1>SEO MASTERBOT</h1>
+            <p class="tagline">Tilføj eller eksporter bots til kataloget.</p>
+          </div>
+        </div>
+        <div class="header-links">
+          <a class="brand-deck-link" href="index.html">Tilbage til søgning</a>
+          <a
+            class="brand-deck-link secondary"
+            href="https://docs.google.com/spreadsheets/d/11oJf3ESLBT8lLmbgvAhRyrInl9fuC9rwSODUdQA6UQg/edit?gid=0#gid=0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Åbn arket med aktive bots
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-layout">
+      <section class="admin-form" aria-labelledby="formHeading">
+        <h2 id="formHeading">Tilføj ny bot</h2>
+        <p>
+          Udfyld felterne nedenfor for at generere en CSV-række, der kan kopieres direkte til Google Sheetet
+          <em>STIGS SEO-bot background</em>. Temaer skal angives som engelske keywords (kommasepareret).
+        </p>
+        <form id="botForm" novalidate>
+          <div class="form-grid">
+            <label for="name">Navn på bot
+              <input id="name" name="name" type="text" required placeholder="Meta data generator" />
+            </label>
+            <label for="owner">Ejer
+              <input id="owner" name="owner" type="text" required placeholder="Fx Kristian" />
+            </label>
+            <label for="tool">Værktøjer
+              <input id="tool" name="tool" type="text" required placeholder="ChatGPT + Make" />
+            </label>
+            <label for="maturity">Modenhedsniveau
+              <select id="maturity" name="maturity" required>
+                <option value="In use">I drift</option>
+                <option value="Needs further optimization">Kræver optimering</option>
+                <option value="Needs use case">Kræver use case</option>
+                <option value="Testing">Testfase</option>
+              </select>
+            </label>
+            <label for="link" class="wide">Link
+              <input id="link" name="link" type="url" placeholder="https://..." />
+            </label>
+            <label for="themes" class="wide">Tema (kommaseparerede keywords)
+              <input id="themes" name="themes" type="text" placeholder="meta, title tags" />
+            </label>
+            <label for="description" class="wide">Beskrivelse / hvad gør botten?
+              <textarea id="description" name="description" required placeholder="Kort beskrivelse af output"></textarea>
+            </label>
+            <label for="tag">Skabelon eller kundecase?
+              <select id="tag" name="tag">
+                <option value="">-</option>
+                <option value="Template">Template</option>
+                <option value="Customer case">Customer case</option>
+              </select>
+            </label>
+          </div>
+          <div class="admin-actions">
+            <button type="submit" id="submitBtn">Tilføj bot</button>
+            <button type="button" id="cancelEdit" class="button-outline hidden">Annuller redigering</button>
+            <button type="button" id="clearList" class="button-clear">Nulstil liste</button>
+            <button type="button" id="copyCsv">Kopiér CSV</button>
+            <button type="button" id="downloadCsv">Download CSV</button>
+          </div>
+          <p class="admin-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="admin-results" aria-labelledby="resultHeading">
+        <h2 id="resultHeading">Opsamlede bots</h2>
+        <p class="empty-hint" id="emptyHint">Ingen bots tilføjet endnu.</p>
+        <div class="admin-table-wrapper">
+          <table class="admin-table" id="botTable" aria-describedby="resultHeading">
+            <thead>
+              <tr>
+                <th>Navn</th>
+                <th>Ejer</th>
+                <th>Beskrivelse</th>
+                <th>Værktøjer</th>
+                <th>Modenhed</th>
+                <th>Link</th>
+                <th>Tema (keywords)</th>
+                <th>Template/Kundecase</th>
+                <th>Handlinger</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <label for="csvOutput">Genereret CSV</label>
+        <textarea id="csvOutput" class="csv-output" readonly placeholder="CSV vises her"></textarea>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        Kataloget vedligeholdes af SEO-automationsteamet. Opdater <code>catalog.js</code> eller arket for at tilføje værktøjer.<br />
+        Udarbejdet af Kristian Stig Henriksen, AI & Client Strategy Professional, Dear Future.
+      </p>
+    </footer>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
